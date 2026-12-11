@@ -4,20 +4,20 @@
    ============================================================ */
 
 :root {
-  --bg:        #0a0b0d;
-  --bg-soft:   #0e1013;
-  --panel:     #121419;
-  --panel-2:   #16191f;
-  --border:    #23262e;
-  --border-2:  #2c3038;
-  --text:      #edeff3;
-  --muted:     #c4cad3;
-  --faint:     #98a0ab;
-  --accent:    #7adfc8;
-  --accent-2:  #5eb8ff;
-  --vermillion:#ff654a;
-  --link:      #a7e9d8;
-  --link-hover:#c7f3e8;
+  --bg:        #08090c;
+  --bg-soft:   #101318;
+  --panel:     #14171d;
+  --panel-2:   #1a1e26;
+  --border:    #2a2f3a;
+  --border-2:  #383e4b;
+  --text:      #f5f7fa;
+  --muted:     #d8dee7;
+  --faint:     #b2bac6;
+  --accent:    #8be8d2;
+  --accent-2:  #72c2ff;
+  --vermillion:#ff7961;
+  --link:      #b7f0e1;
+  --link-hover:#d6f8ef;
 
   --maxw: 880px;
   --radius: 14px;
@@ -36,8 +36,8 @@ body {
   background-color: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
-  font-size: 16.5px;
-  line-height: 1.65;
+  font-size: 17px;
+  line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   background-image:
@@ -97,7 +97,7 @@ em { color: var(--accent); font-style: normal; font-weight: 500; }
   filter: saturate(1.08) contrast(1.025);
 }
 /* the whole scene composites at full alpha (so occlusion is exact), then fades as one */
-.bg-world { opacity: .82; }
+.bg-world { opacity: .44; }
 .bg-grid-layer, .bg-sun-group, .bg-mtn-far, .bg-mtn-mid, .bg-mtn-near { will-change: transform; }
 .bg-grid-layer, .bg-mtn-layer {
   transform-box: view-box;
@@ -128,12 +128,12 @@ em { color: var(--accent); font-style: normal; font-weight: 500; }
 .bg-scene::after {
   content: ""; position: absolute; inset: 0;
   background:
-    linear-gradient(to bottom, var(--bg) 0%, rgba(10,11,13,.94) 5%, transparent 31%, transparent 100%),
-    radial-gradient(ellipse 70% 14% at 50% 46%, rgba(92,174,196,.16), transparent 72%),
-    radial-gradient(ellipse 42% 64% at 11% 70%, rgba(31,95,91,.075), transparent 78%),
-    radial-gradient(ellipse 44% 60% at 89% 64%, rgba(42,82,137,.085), transparent 76%),
-    linear-gradient(to top, rgba(2,7,13,.42), transparent 50%),
-    radial-gradient(ellipse at center, transparent 54%, rgba(2,5,9,.28) 100%);
+    linear-gradient(to bottom, var(--bg) 0%, rgba(8,9,12,.94) 8%, rgba(8,9,12,.52) 45%, rgba(8,9,12,.38) 100%),
+    radial-gradient(ellipse 70% 14% at 50% 46%, rgba(92,174,196,.10), transparent 72%),
+    radial-gradient(ellipse 42% 64% at 11% 70%, rgba(31,95,91,.06), transparent 78%),
+    radial-gradient(ellipse 44% 60% at 89% 64%, rgba(42,82,137,.07), transparent 76%),
+    linear-gradient(to top, rgba(2,7,13,.56), transparent 50%),
+    radial-gradient(ellipse at center, transparent 54%, rgba(2,5,9,.36) 100%);
 }
 
 /* ---------------- SCROLL REVEAL ---------------- */
@@ -147,7 +147,7 @@ em { color: var(--accent); font-style: normal; font-weight: 500; }
 .nav {
   position: sticky; top: 0; z-index: 50;
   backdrop-filter: saturate(160%) blur(12px);
-  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
   border-bottom: 1px solid transparent;
   transition: border-color .2s ease, background .2s ease;
 }
@@ -390,8 +390,8 @@ section:first-of-type { border-top: none; }
   background: linear-gradient(120deg, var(--text) 30%, var(--accent) 130%);
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
 }
-.lede { font-size: 17px; color: var(--text); margin: 0 0 16px; }
-.lede-research { font-size: 16.25px; line-height: 1.7; color: var(--text); }
+.lede { font-size: 17.5px; color: var(--text); margin: 0 0 16px; text-shadow: 0 1px 12px rgba(6,8,11,.7); }
+.lede-research { font-size: 16.75px; line-height: 1.72; color: var(--text); text-shadow: 0 1px 12px rgba(6,8,11,.7); }
 .lede-research em { color: var(--text); font-weight: 600; }
 
 .contact-line { font-size: 15px; color: var(--text); margin: 0 0 20px; }
@@ -474,26 +474,29 @@ section:first-of-type { border-top: none; }
   display: block; border-radius: 9px; overflow: hidden; border: 1px solid var(--border-2);
   background: #fff; align-self: center; line-height: 0;
 }
-.pub-thumb img { width: 100%; height: auto; display: block; transition: transform .3s ease; }
-.pub-thumb:hover img { transform: scale(1.05); }
+.pub-thumb img,
+.pub-thumb video { width: 100%; height: auto; display: block; transition: transform .3s ease; }
+.pub-thumb:hover img,
+.pub-thumb:hover video { transform: scale(1.05); }
 .pub-meta { min-width: 0; }
 .venue {
   display: inline-block; font-family: var(--font-mono); font-size: 12.5px; letter-spacing: .03em;
   color: var(--accent); text-transform: uppercase; margin-bottom: 7px; line-height: 1.35;
 }
-.pub-title { font-size: 16.5px; font-weight: 600; line-height: 1.35; margin: 0 0 6px; }
+.pub-title { font-size: 17px; font-weight: 600; line-height: 1.4; margin: 0 0 6px; }
 .pub-title a { color: var(--text); }
 .pub-title a:hover { color: var(--link-hover); }
-.authors { font-size: 13.5px; color: var(--muted); margin: 0 0 10px; line-height: 1.55; }
+.authors { font-size: 14.25px; color: var(--muted); margin: 0 0 10px; line-height: 1.6; }
 .authors b { color: var(--text); font-weight: 600; }
 .eq-note { font-family: var(--font-mono); font-size: 11.5px; color: var(--accent); white-space: nowrap; }
 .pub-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
 .pub-links a {
-  font-family: var(--font-mono); font-size: 12px; color: var(--muted);
-  border: 1px solid var(--border-2); border-radius: 7px; padding: 3px 9px;
-  text-decoration: none !important; transition: color .15s ease, border-color .15s ease;
+  font-family: var(--font-mono); font-size: 12.5px; color: var(--muted);
+  background: rgba(255,255,255,.03);
+  border: 1px solid var(--border-2); border-radius: 7px; padding: 3px 10px;
+  text-decoration: none !important; transition: color .15s ease, border-color .15s ease, background .15s ease;
 }
-.pub-links a:hover { color: var(--accent); border-color: var(--accent); }
+.pub-links a:hover { color: var(--accent); border-color: var(--accent); background: rgba(139,232,210,.08); }
 
 /* ---------------- SERVICE ---------------- */
 .service-intro { font-size: 15.5px; color: var(--muted); margin: 0 0 16px; }
@@ -542,7 +545,7 @@ section:first-of-type { border-top: none; }
   .news-list li.has-tag .tag { grid-row: 1; grid-column: 2; }
   .news-list li.has-tag .news-body { grid-row: 2; grid-column: 1 / -1; }
   .bg-svg { left: -18%; width: 136%; height: 88vh; filter: saturate(1.04); }
-  .bg-world { opacity: .76; }
+  .bg-world { opacity: .38; }
   .bg-scene::before { display: none; }
   .bg-horizon-glow { filter: blur(6px); }
   .bg-atmosphere { filter: blur(9px); }
